@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@font-face{font-family:Bricolage;src:url(./font.ttf);font-weight:200 800}
+#spark{--blue:#1F35C4;--ink:#0E1650;--yellow:#FFE14A;color:var(--ink);font:16px/1.35 Bricolage,sans-serif;background:white}
+#spark *{box-sizing:border-box;font-family:inherit;letter-spacing:normal}
+#spark button{cursor:pointer;background:none;font:inherit;color:inherit;border:0;padding:0}
+#spark button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#spark .blue,#spark .blue .wrap{background:var(--blue);color:white}
+#spark .wrap{width:88%;max-width:1250px!important;margin:auto!important;display:block}
+#spark header{border-bottom:1px solid #ffffff48}
+#spark .bar,#spark strong,#spark .title,#spark .legend,#spark .legend span,#spark .act,#spark h2{display:flex;align-items:center;gap:12px}
+#spark .bar{height:76px;font-size:16px}
+#spark .bar strong{font-size:24px;letter-spacing:-1px;font-weight:750}
+#spark .challenge{margin-left:12px;border-left:1px solid #ffffff66;padding-left:24px}
+#spark .demo{margin-left:auto;font-size:14px}
+#spark .demo:before{content:'';display:inline-block;border:1.6px solid white;border-radius:50%;width:7px;height:7px;margin-right:8px}
+#spark .title{justify-content:space-between}
+#spark .main{padding:36px 0 24px!important}
+#spark h1,#spark h2{color:inherit;font-weight:650;margin:0;line-height:1.08;letter-spacing:-.045em}
+#spark h1{font-size:clamp(40px,4.6vw,68px)}
+#spark .switch{border:1px solid #ffffff90;border-radius:50px;padding:3px;display:flex}
+#spark .switch button{border-radius:32px;padding:7px 23px;font-weight:550;font-size:15px}
+#spark .switch [aria-pressed=true]{background:white;color:var(--blue)}
+#spark .route{position:relative;margin:14px 0}
+#spark svg{display:block}
+#spark text{fill:white;font-size:21px;font-weight:550}
+#spark text:not([text-anchor]){text-anchor:middle}
+#spark .count{font-size:58px;font-weight:700;letter-spacing:-.045em}
+#spark .pin,#spark .num,#spark em{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:18px;font-weight:750;background:var(--yellow);color:var(--ink);font-style:normal}
+#spark .pin{position:absolute;transform:translate(-50%,-50%);outline:4px solid var(--blue)}
+#spark .pin:hover,#spark .pin.chosen,#spark .pin:focus-visible{outline:3px solid white;outline-offset:4px;background:var(--ink);color:var(--yellow)}
+#spark .legend{gap:32px;font-size:14px}
+#spark .legend span{gap:9px}
+#spark i{background:var(--yellow);width:13px;height:13px;border-radius:50%}
+#spark b{width:30px;border-top:3px dotted white}
+#spark .actions{padding-bottom:36px!important}
+#spark .actions .title{padding:28px 0 20px;border-bottom:1px solid #adb2ca}
+#spark h2{font-size:34px}
+#spark em{background:var(--ink);color:white;width:29px;height:29px;font-size:16px}
+#spark #history{color:var(--blue);font-weight:600}
+#spark #history span,#spark .do span{margin-left:8px;font-size:19px}
+#spark .act{border-bottom:1px solid #d6d9e6;padding:18px 0;gap:18px}
+#spark .act.chosen{background:#fff7c3}
+#spark .select{display:grid;grid-template-columns:36px 1.1fr 1fr;align-items:center;gap:20px;flex:1;text-align:left}
+#spark .select strong{font-size:19px;font-weight:650;letter-spacing:-.025em}
+#spark small{display:block;margin-top:3px;font-size:14px;color:#535976}
+#spark .do,#spark .save{font-size:15px;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:9px;padding:9px 15px}
+#spark .do:hover,#spark .save{background:var(--blue);color:white}
+#spark .scroll{overflow:auto;margin:24px 0}
+#spark table{border-collapse:collapse;width:100%;font-size:15px;color:inherit;background:transparent}
+#spark td,#spark th{padding:12px;text-align:left;min-width:100px;border-bottom:1px solid #9098bf;background:transparent;color:inherit;overflow-wrap:anywhere}
+#spark dialog{margin:auto;padding:30px;border:none;border-radius:16px;color:var(--ink);background:white;max-width:min(94%,1000px);width:max-content;min-width:min(420px,94%)}
+#spark dialog::backdrop{background:#0e165088}
+#spark .close{float:right;font-size:26px;margin-left:20px}
+#spark dialog p{margin:14px 0;color:inherit}
+#spark label{display:block;margin-top:14px}
+#spark input,#spark textarea,#spark select{display:block;width:100%;border:1px solid #adb2ca;padding:10px;border-radius:6px;margin-top:5px;color:inherit;background:white}
+@media(max-width:950px){
+#spark .wrap{width:93%}
+#spark .challenge{display:none}
+#spark .pin{width:30px;height:30px;font-size:16px}
+#spark .select{gap:12px}
+#spark .legend{gap:16px}
+}
+@media(max-width:700px){
+#spark .wrap{width:90%}
+#spark .bar{height:62px;gap:4px}
+#spark .bar strong{font-size:18px;gap:6px}
+#spark .bar svg{width:24px}
+#spark .demo{font-size:11px}
+#spark .demo:before{display:none}
+#spark .main{padding:22px 0 18px!important}
+#spark .main .title{align-items:start;flex-direction:column}
+#spark h1{font-size:clamp(29px,9vw,42px)}
+#spark .switch button{font-size:14px;padding:4px 18px}
+#spark .route{max-width:350px;margin:10px auto}
+#spark text:not([text-anchor]){text-anchor:start}
+#spark text{font-size:16px}
+#spark .count{font-size:32px}
+#spark .legend{font-size:12px;flex-wrap:wrap;gap:10px}
+#spark h2{font-size:25px}
+#spark .act{display:block;position:relative}
+#spark .select{grid-template-columns:30px auto;gap:6px 12px}
+#spark .issue{grid-column:2;font-size:14px}
+#spark .num{width:30px;height:30px;font-size:16px}
+#spark .do{margin:12px 0 0 42px;padding:5px 12px}
+#spark .select strong{font-size:17px}
+#spark #history{font-size:14px}
+}
+#spark *{color:inherit}
+#spark .do{min-width:172px}
+@media(max-width:700px){#spark .do{min-width:0}#spark h1{font-size:8.7vw}}
