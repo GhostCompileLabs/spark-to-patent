@@ -1,0 +1,423 @@
+@font-face {
+  font-family: Inter;
+  src: url(./inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: PlexMono;
+  src: url(./mono.woff2);
+  font-weight: 500;
+  font-display: swap;
+}
+#spark {
+  --cobalt-600: #1f35c4;
+  --cobalt-800: #141f7a;
+  --cobalt-100: #e8ebfa;
+  --yellow-500: #ffe14a;
+  --yellow-100: #fff7c3;
+  --navy-900: #0e1650;
+  --slate-600: #535976;
+  --rule: #d6d9e6;
+  --white: #fff;
+  --page: #f7f8fc;
+  --success: #0b6e4f;
+  --warn: #b45309;
+  --crit: #b91c1c;
+  --mono: PlexMono, monospace;
+  --display: Bricolage, sans-serif;
+  font:
+    400 16px/1.5 Inter,
+    sans-serif;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+#spark .blue:first-child,
+#spark .blue:first-child .wrap {
+  background: white;
+  color: var(--ink);
+}
+#spark header {
+  border-color: var(--rule);
+}
+#spark .bar {
+  height: 72px;
+}
+#spark .bar strong {
+  font: 750 28px/1 var(--display);
+  letter-spacing: -0.045em;
+}
+#spark header path {
+  stroke: var(--blue);
+}
+#spark .challenge {
+  display: none;
+}
+#spark .demo,
+#spark .eyebrow,
+#spark th,
+#spark .rail > div,
+#spark footer {
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#spark .demo {
+  color: var(--slate-600);
+}
+#spark .demo:before {
+  background: var(--blue);
+  border: 0;
+}
+#spark nav.wrap {
+  padding: 0;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 40px);
+  font-size: 14px;
+}
+#spark nav button {
+  padding: 16px 0 13px;
+}
+#spark nav button[aria-pressed="true"],
+#spark nav button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+#spark nav button:last-child,
+#spark .save {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+#spark nav button:last-child:hover,
+#spark .save:hover {
+  background: var(--cobalt-800);
+}
+#spark .composition {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  padding: 48px 0;
+}
+#spark .eyebrow {
+  color: var(--yellow);
+  margin-bottom: 16px;
+}
+#spark h1 {
+  font: 750 clamp(64px, 6.6vw, 88px)/0.95 var(--display);
+  letter-spacing: -0.04em;
+}
+#spark h1 span {
+  color: var(--yellow);
+}
+#spark .intro p {
+  margin-top: 24px;
+  color: var(--cobalt-100);
+  font-size: 18px;
+}
+#spark .diagram {
+  position: relative;
+}
+#spark .diagram text {
+  font: 500 15px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#spark .diagram text:not([text-anchor]) {
+  text-anchor: middle;
+}
+#spark .pin,
+#spark .num,
+#spark em {
+  font: 500 16px/1 var(--mono);
+  width: 32px;
+  height: 32px;
+}
+#spark .pin {
+  background: white;
+  color: var(--ink);
+}
+#spark .pin:hover,
+#spark .pin.chosen,
+#spark .pin:focus-visible {
+  background: var(--yellow);
+  color: var(--ink);
+}
+#spark .rail {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 24px 0;
+  border-block: 1px solid #ffffff55;
+}
+#spark .rail > div {
+  border-left: 1px solid #ffffff55;
+  padding-left: clamp(16px, 2.5vw, 48px);
+  color: var(--cobalt-100);
+}
+#spark .rail > div:first-child {
+  padding: 0;
+  border: 0;
+}
+#spark .rail .count {
+  display: block;
+  color: white;
+  font: 500 clamp(40px, 3.8vw, 56px)/1 var(--mono);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+#spark .legend {
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--cobalt-100);
+}
+#spark i {
+  background: white;
+}
+#spark h2 {
+  font: 700 40px/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+#spark main h3 {
+  font: 600 28px/1.15 var(--display);
+  letter-spacing: -0.01em;
+}
+#spark .actions .title {
+  padding: 32px 0 24px;
+  border-color: var(--rule);
+}
+#spark .num {
+  background: var(--cobalt-100);
+  color: var(--blue);
+}
+#spark .act {
+  padding: 24px 8px;
+}
+#spark .act:hover,
+#spark tbody tr:hover {
+  background: var(--page);
+}
+#spark .act.chosen {
+  background: var(--yellow-100);
+}
+#spark .select strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+#spark small {
+  font: 500 12px/1.5 var(--mono);
+  margin-top: 4px;
+}
+#spark .issue {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+#spark .issue:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--warn);
+  position: relative;
+  top: -2px;
+}
+#spark .do,
+#spark .save,
+#spark #history {
+  font-size: 14px;
+  border-radius: 4px;
+}
+#spark .do {
+  padding: 10px 16px;
+}
+#spark th,
+#spark td {
+  border-color: var(--rule);
+  padding: 16px 12px;
+  min-width: 112px;
+}
+#spark th {
+  background: var(--page);
+  color: var(--slate-600);
+}
+#spark .numeric {
+  font: 500 14px var(--mono);
+  text-align: right;
+}
+#spark main label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 24px;
+}
+#spark input,
+#spark select {
+  font-size: 16px;
+  border-color: #9098bf;
+  border-radius: 4px;
+  padding: 12px;
+}
+#spark footer {
+  border-top: 1px solid var(--rule);
+  letter-spacing: 0.03em;
+}
+@media (max-width: 1080px) {
+  #spark .composition {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  #spark .intro p {
+    font-size: 16px;
+    max-width: 350px;
+  }
+  #spark .pin {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  #spark .diagram text {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 800px) {
+  #spark .composition {
+    display: block;
+    padding: 32px 0 16px;
+  }
+  #spark .diagram {
+    max-width: 520px;
+    margin: 24px auto 0;
+  }
+  #spark h1 {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+  #spark .intro p {
+    margin-top: 16px;
+  }
+  #spark .bar {
+    height: 60px;
+  }
+  #spark .bar strong {
+    font:
+      700 17px Inter,
+      sans-serif;
+    letter-spacing: -0.045em;
+    gap: 6px;
+  }
+  #spark .demo {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  #spark .rail {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 0;
+    padding: 16px 0;
+  }
+  #spark .rail > div {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    padding-left: 12px;
+  }
+  #spark .rail > div:nth-child(4) {
+    border: 0;
+    padding: 0;
+  }
+  #spark .rail .count {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+  #spark .legend {
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  #spark .legend span:first-child {
+    width: 100%;
+  }
+  #spark h2 {
+    font-size: 28px;
+    gap: 8px;
+  }
+  #spark .actions .title {
+    padding: 24px 0 16px;
+  }
+  #spark .act {
+    padding: 16px 4px;
+  }
+  #spark .num,
+  #spark em {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  #spark .issue {
+    font-size: 13px;
+  }
+  #spark .diagram text {
+    font-size: 18px;
+  }
+  #spark .pin {
+    outline-width: 2px;
+    width: 26px;
+    height: 26px;
+  }
+  #spark footer {
+    font-size: 10px;
+  }
+}
+@media (max-width: 365px) {
+  #spark .demo {
+    max-width: 80px;
+  }
+  #spark #history {
+    font-size: 12px;
+  }
+  #spark h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 800px) {
+  #spark nav.wrap {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 4px 0;
+    font-size: 13px;
+  }
+  #spark nav button {
+    padding: 8px 0 5px;
+  }
+  #spark nav button:last-child {
+    padding: 6px 10px;
+    margin-left: 0;
+  }
+  #spark .intro p {
+    max-width: none;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 480px) {
+  #spark nav.wrap {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+    column-gap: 0;
+    justify-content: space-between;
+    row-gap: 4px;
+    padding: 6px 0;
+  }
+  #spark nav button {
+    font-size: clamp(11px, 3.25vw, 14px);
+    padding: 7px 0 4px;
+  }
+  #spark nav button:nth-child(6) {
+    grid-column: span 2;
+    text-align: left;
+  }
+  #spark nav button:last-child {
+    padding: 6px 4px;
+  }
+}

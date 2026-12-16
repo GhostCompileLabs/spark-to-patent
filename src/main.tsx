@@ -25,6 +25,7 @@ import { benchmark, search, documentText } from "./similarity";
 import Overview from "./Overview";
 import "./style.css";
 import "./release.css";
+import "./editorial.css";
 const logo =
   '<svg width="34" height="34" viewBox="0 0 36 36">' +
   Array.from(
@@ -63,7 +64,7 @@ function Grid({ rows }: { rows: object[] }) {
             {rows.map((r, j) => (
               <tr key={j}>
                 {Object.values(r).map((v, k) => (
-                  <td key={k}>{v}</td>
+                  <td className={typeof v === "number" ? "numeric" : undefined} key={k}>{v}</td>
                 ))}
               </tr>
             ))}

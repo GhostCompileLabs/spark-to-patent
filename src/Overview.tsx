@@ -21,92 +21,113 @@ export default function Overview({
     blocks = ideas.filter((i) => risks(c, i).length),
     counts = totals(ideas),
     ip = ideas.filter((i) => i.ip !== ips[0]).length;
-  const W = m ? 320 : 1200,
-    H = m ? 512 : 282;
-  const pts = m
-    ? stages.map((_, i) => [28, 32 + 88 * i])
-    : [
-        [64, 185],
-        [278, 185],
-        [492, 106],
-        [706, 106],
-        [920, 185],
-        [1134, 185],
-      ];
-  const paths = m
-    ? pts.slice(1).map(([x, y]) => "M28 " + (y - 88) + "v88")
-    : [
-        "M64 185H278",
-        "M278 185H333 Q346 185 356 175 L415 116 Q425 106 438 106 H492",
-        "M492 106H706",
-        "M706 106H758 Q771 106 781 116 L840 175 Q850 185 863 185 H920",
-        "M920 185H1134",
-      ];
-  const line = paths
-    .map(
-      (p, i) =>
-        '<path d="' +
-        p +
-        '" stroke="white" stroke-width="' +
-        (2 + counts[i] * (m ? 0.42 : 0.62)) +
-        '"/>',
-    )
-    .join("");
-  const branch = m
-    ? "M28 208V226Q28 252 54 252H211"
-    : "M492 106 V136 Q492 148 502 158 L565 221 Q575 231 590 231 H660";
-  const node = (x: number, y: number, r: number) =>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="white"/><circle cx="${x}" cy="${y}" r="${r * 0.58}" fill="#1F35C4"/>`;
-  const station = pts
-    .map(
-      ([x, y], k) =>
-        node(x, y, m ? 12 : 17) +
-        `<text x="${m ? 55 : x}" y="${m ? y + 10 : y - 57}" class="count">${counts[k]}</text><text x="${m ? 110 : x}" y="${m ? y + 6 : y - 30}">${stages[k]}</text>`,
-    )
-    .join("");
-  const positions = m
-    ? [
-        [28, 76],
-        [28, 164],
-        [132, 252],
-        [28, 428],
-      ]
-    : [
-        [171, 185],
-        [385, 146],
-        [534, 190],
-        [1027, 185],
-      ];
-  const route = `<div class="route"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${stages.map((s, k) => s + " " + counts[k]).join(", ")}, IP review ${ip}"><g fill="none" stroke-linecap="round">${line}<path d="${branch}" stroke="white" stroke-width="4" stroke-dasharray="1 10"/></g>${station}${m ? node(211, 252, 8) : node(660, 231, 11)}<text text-anchor="start" x="${m ? 226 : 682}" y="${m ? 257 : 238}">${ip} IP review</text></svg></div>`;
+  const W = 520,
+    H = 252;
+  const pts = [
+    [54, 54],
+    [238, 54],
+    [420, 54],
+    [420, 202],
+    [238, 202],
+    [54, 202],
+  ];
+  const positions = [
+    [146, 54],
+    [330, 54],
+    [330, 128],
+    [146, 202],
+  ];
+  const route = (
+    <svg
+      viewBox="0 0 520 252"
+      width="100%"
+      role="img"
+      aria-label={
+        stages.map((s, k) => s + " " + counts[k]).join(", ") +
+        ", IP review " +
+        ip
+      }
+    >
+      <g
+        fill="none"
+        stroke="white"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M54 54H434L490 110V146L434 202H54" opacity=".85" />
+        <path d="M54 54H238" stroke="#FFE14A" strokeWidth="4" />
+        <path d="M420 54V88L380 128H231" strokeDasharray="2 8" />
+        <path d="M482 124L490 132L498 124 M300 195L293 202L300 209 M205 47L212 54L205 61" />
+      </g>
+      {pts.map(([x, y], k) => (
+        <g key={k}>
+          <circle
+            cx={x}
+            cy={y}
+            r="10"
+            fill="#1F35C4"
+            stroke="white"
+            strokeWidth="3"
+          />
+          <circle cx={x} cy={y} r="5" fill={k < 2 ? "#FFE14A" : "white"} />
+          <text x={x} y={y + (k < 3 ? -26 : 36)}>
+            {stages[k]}
+          </text>
+        </g>
+      ))}
+      <circle cx="231" cy="128" r="6" fill="white" />
+      <text textAnchor="end" x="212" y="133">
+        {ip} IP review
+      </text>
+    </svg>
+  );
   return (
     <>
       <div className="blue">
-        <div className="wrap main">
-          <h1>Where is every idea?</h1>
-          <div style={{ position: "relative" }}>
-            <div dangerouslySetInnerHTML={{ __html: route }} />
-            {blocks.slice(0, 4).map((b, k) => {
-              const [x, y] = positions[k];
-              return (
-                <button
-                  key={b.id}
-                  className={"pin " + (selected === b.id ? "chosen" : "")}
-                  style={{
-                    left: (x / W) * 100 + "%",
-                    top: (y / H) * 100 + "%",
-                  }}
-                  aria-label={b.title}
-                  onClick={() => {
-                    pick(b.id);
-                    document
-                      .getElementById("row" + b.id)
-                      ?.scrollIntoView({ block: "nearest" });
-                  }}
-                >
-                  {k + 1}
-                </button>
-              );
-            })}
+        <div className="wrap poster">
+          <div className="composition">
+            <div className="intro">
+              <div className="eyebrow">{c.name}</div>
+              <h1>
+                Where is
+                <br /> every idea<span>?</span>
+              </h1>
+              <p>Follow each idea from the first spark to adoption.</p>
+            </div>
+            <div className={m ? "diagram compact" : "diagram"}>
+              {route}
+              {blocks.slice(0, 4).map((b, k) => {
+                const [x, y] = positions[k];
+                return (
+                  <button
+                    key={b.id}
+                    className={"pin " + (selected === b.id ? "chosen" : "")}
+                    style={{
+                      left: (x / W) * 100 + "%",
+                      top: (y / H) * 100 + "%",
+                    }}
+                    aria-label={b.title}
+                    onClick={() => {
+                      pick(b.id);
+                      document
+                        .getElementById("row" + b.id)
+                        ?.scrollIntoView({ block: "nearest" });
+                    }}
+                  >
+                    {k + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="rail">
+            {stages.map((name, k) => (
+              <div key={name}>
+                <span className="count">{counts[k]}</span>
+                {name}
+              </div>
+            ))}
           </div>
           <div className="legend">
             <span>Ideas reaching each stage</span>
